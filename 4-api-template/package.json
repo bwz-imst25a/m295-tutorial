@@ -1,0 +1,18 @@
+{
+  "name": "template",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:be && npm run dev:fe",
+    "dev:fe": "start npm run dev --prefix ./frontend -- --port=8100 --open",
+    "dev:be": "start npm run dev --prefix ./backend",
+
+    "postinstall": "npm run install:be && npm run install:fe",
+    "install:fe": "npm i --prefix ./frontend",
+    "install:be": "npm i --prefix ./backend"
+  },
+  "dependencies": {
+    "backend": "file:backend",
+    "frontend": "file:frontend"
+  }
+}
