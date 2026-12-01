@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npm run dev:be && npm run dev:fe",
-    "dev:fe": "start npm run dev --prefix ./frontend -- --port=8100 --open",
+    "dev:fe": "start npm run dev --prefix ./frontend -- --open",
     "dev:be": "start npm run dev --prefix ./backend",
 
     "postinstall": "npm run install:be && npm run install:fe",

@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { diaryEntriesDb, generateId } from '@/lib/db/schema/diary-entry'
 
 /**
- * GET: api/diary-entry
+ * GET: api/diary-entries
  * 
  * @returns Returns all Diary entries stored in the database with status code 200, if succeeded.
  */
@@ -13,7 +13,7 @@ export async function GET() {
 
 
 /**
- * POST: api/diary-entry
+ * POST: api/diary-entries
  * 
  * @returns Returns the created Diary entry with status code 201, if succeeded.
  */
