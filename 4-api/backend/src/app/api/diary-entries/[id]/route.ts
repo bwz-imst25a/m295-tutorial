@@ -3,7 +3,7 @@ import { diaryEntriesDb } from '@/lib/db/schema/diary-entry'
 
 /**
  * GET: api/diary-entries/_59274223
- * @returns Returns the Dary entry associated to the given id with status code 200, if succeeded.
+ * @returns Returns the Diary entry associated to the given id with status code 200, if succeeded.
  */
 export async function GET(request: NextRequest, context: RouteContext<`/api/diary-entries/[id]`>) {
   const diaryEntriesInDb = diaryEntriesDb()
