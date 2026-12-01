@@ -1,0 +1,26 @@
+import { NextRequest } from 'next/server'
+import { diaryEntriesDb, generateId } from '@/lib/db/schema/diary-entry'
+
+/**
+ * GET: api/diary-entry
+ * 
+ * @returns Returns all Diary entries stored in the database with status code 200, if succeeded.
+ */
+export async function GET() {
+  const diaryEntriesInDb = diaryEntriesDb()
+  return Response.json(diaryEntriesInDb)
+}
+
+
+/**
+ * POST: api/diary-entry
+ * 
+ * @returns Returns the created Diary entry with status code 201, if succeeded.
+ */
+export async function POST(request: NextRequest) {
+  const diaryEntriesInDb = diaryEntriesDb()
+  const newDiaryEntry = await request.json()
+  newDiaryEntry._id = generateId()
+  diaryEntriesInDb.push(newDiaryEntry)
+  return Response.json(newDiaryEntry, { status: 201 })
+}
