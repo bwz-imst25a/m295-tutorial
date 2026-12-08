@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { diaryEntriesDb } from '@/lib/db/schema/diary-entry'
+import { diaryEntriesDb, DiaryEntrySchema } from '@/lib/db/schema/diary-entry'
 
 /**
  * GET: api/diary-entries/_59274223
@@ -21,18 +21,26 @@ export async function GET(request: NextRequest, context: RouteContext<`/api/diar
 export async function PUT(request: NextRequest, context: RouteContext<`/api/diary-entries/[id]`>) {
   const diaryEntriesInDb = diaryEntriesDb()
   const { id } = await context.params
-  const diaryEntry = diaryEntriesInDb.find(d => d._id === id)
   const body = await request.json()
 
-  if (diaryEntry) {
-    Object.assign(diaryEntry, body, { _id: id })
-    return new Response(null, { status: 204 })
-  }
+  const { data, success } = DiaryEntrySchema.safeParse(body)
+  
+  if (success) {
+    const diaryEntry = diaryEntriesInDb.find(d => d._id === id)
 
-  return Response.json(
-    { message: 'The given Diary entry id cannot be found.' },
-    { status: 404 }
-  )
+    if (diaryEntry) {
+      Object.assign(diaryEntry, data, { _id: id })
+      return new Response(null, { status: 204 })
+    }
+
+    return Response.json(
+      { message: 'The given Diary entry id cannot be found.' },
+      { status: 404 }
+    )
+  }
+  else {
+    return Response.json({ message: 'Invalid DTO format' }, { status: 400 })
+  }
 }
 
 

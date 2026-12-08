@@ -20,7 +20,6 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const diaryEntriesInDb = diaryEntriesDb()
   const newDiaryEntry = await request.json()
-
   const { data, success } = DiaryEntrySchema.safeParse(newDiaryEntry)
 
   if (success) {
