@@ -22,7 +22,6 @@ export async function PUT(request: NextRequest, context: RouteContext<`/api/diar
   const diaryEntriesInDb = diaryEntriesDb()
   const { id } = await context.params
   const body = await request.json()
-
   const { data, success } = DiaryEntrySchema.safeParse(body)
   
   if (success) {
