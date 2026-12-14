@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" type="text/css" href="/styles/main.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diary App - M295</title>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="topbar">
+    <p class="brand">My Diary</p>
+    <nav>
+        <a data-action="logout" href="#">Log out</a>
+    </nav>
+  </header>
+
+  <main class="book open">
+    <div class="spread">
+
+      <!-- Left page: write a new entry -->
+      <section class="page left" aria-labelledby="edit-entry-title">
+        <h2 id="entry-heading"></h2>
+
+        <form>
+          <div class="field">
+            <label for="entry-date">Date</label>
+            <input type="date" id="entry-date" name="date" required>
+          </div>
+
+          <div class="field">
+            <label for="entry-title">Title</label>
+            <input type="text" id="entry-title" name="title" placeholder="What happened today?" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label for="entry-text">Description</label>
+            <textarea id="entry-text" name="text" rows="6" placeholder="Dear diary…" required></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" id="entry-save-btn" data-action="save">Save entry</button>
+            <button type="reset" class="btn-ghost" id="entry-delete-btn" data-action="delete">Tear out page</button>
+          </div>
+        </form>
+
+        <span class="page-number">1</span>
+      </section>
+
+      <!-- Right page: list of entries -->
+      <section class="page right" aria-labelledby="entries-title">
+        <h2 id="entries-title">My entries</h2>
+
+        <ul class="entries" id="entries">
+        </ul>
+
+        <span class="page-number">2</span>
+      </section>
+
+    </div>
+  </main>
+  <footer>Written with ink &amp; a little bit of CSS - Copyright &copy; BWZ-Rappi</footer>
+</body>
+</html>

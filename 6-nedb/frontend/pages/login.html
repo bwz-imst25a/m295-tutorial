@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <script type="module" src="/src/login.ts"></script>
+    <title>Diary App - Login</title>
+</head>
+<body>
+  <main class="book">
+    <section class="page">
+      <span class="doodle">~ est. today ~</span>
+
+      <h1 class="cover-title">My Diary</h1>
+      <p class="subtitle">Dear diary, it's me again…</p>
+
+      <form>
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="secret ink" autocomplete="current-password" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Open diary</button>
+        </div>
+      </form>
+
+      <p class="switch">
+        No diary yet? <a href="./register.html">Start a new one</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
