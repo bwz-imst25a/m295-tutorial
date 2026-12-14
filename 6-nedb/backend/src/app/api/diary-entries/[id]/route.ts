@@ -6,10 +6,16 @@ import { diaryEntriesDb, DiaryEntrySchema } from '@/lib/db/schema/diary-entry'
  * @returns Returns the Diary entry associated to the given id with status code 200, if succeeded.
  */
 export async function GET(request: NextRequest, context: RouteContext<`/api/diary-entries/[id]`>) {
-  const diaryEntriesInDb = diaryEntriesDb()
   const { id } = await context.params
-  const diaryEntry = diaryEntriesInDb.find(d => d._id === id)
-  return Response.json(diaryEntry)
+  const diaryEntry = await diaryEntriesDb().findOneAsync({ _id: id })
+  
+  if (diaryEntry) {
+    return Response.json(diaryEntry)
+  }
+  return Response.json(
+    { message: 'The given note id cannot be found.' },
+    { status: 404 }
+  );
 }
 
 

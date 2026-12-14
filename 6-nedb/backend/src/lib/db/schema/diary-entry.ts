@@ -1,9 +1,5 @@
-import Datastore from '@seald-io/nedb';
-import { z } from 'zod';
-
-export function generateId() {
-  return `_${Math.round(Math.random() * 100000000)}`
-}
+import Datastore from '@seald-io/nedb'
+import { z } from 'zod'
 
 export const DiaryEntrySchema = z.object({
   _id: z.string().optional(),
