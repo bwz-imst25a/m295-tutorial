@@ -30,7 +30,7 @@ export async function PUT(request: NextRequest, context: RouteContext<`/api/diar
   const { data, success } = DiaryEntrySchema.safeParse(body)
   
   if (success) {
-    const { numAffected } = await diaryEntriesDb().updateAsync({ _id: id }, data, {})
+    const { numAffected } = await diaryEntriesDb().updateAsync({ _id: id }, { ...data, _id: id }, {})
 
     if (numAffected > 0) {
       return new Response(null, { status: 204 })
