@@ -9,16 +9,7 @@ export const DiaryEntrySchema = z.object({
 })
 
 export type DiaryEntry = z.infer<typeof DiaryEntrySchema>
-/*
-const diaryEntries: DiaryEntry[] = [
-    {
-        _id: "_59274223",
-        title: "A Quiet Day of Reflection",
-        text: "Today was a calm and productive day, filled with small moments that reminded me to appreciate the progress I am making.",
-        date: new Date().toISOString(),
-    },
-]
-*/
+
 let nedb: Datastore<DiaryEntry> | null = null
 
 export function diaryEntriesDb() {
@@ -29,4 +20,9 @@ export function diaryEntriesDb() {
     })
   }
   return nedb
+}
+
+export async function initializeDiaryEntriesDb() {
+  await diaryEntriesDb().autoloadPromise
+  // add indexes
 }
