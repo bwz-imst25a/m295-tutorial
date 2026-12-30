@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <script type="module" src="/src/register.ts"></script>
+    <title>Diary App - Registration</title>
+</head>
+<body>
+  <main class="book">
+    <section class="page">
+      <span class="doodle">page one ✎</span>
+
+      <h1 class="cover-title">A new diary</h1>
+      <p class="subtitle">This diary belongs to…</p>
+
+      <form>
+        <div class="field">
+          <label for="register-email">E-mail</label>
+          <input type="email" id="register-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="password" placeholder="at least 8 characters" minlength="8" autocomplete="new-password" required>
+        </div>
+
+        <div class="field">
+          <label for="register-password-confirm">Repeat password</label>
+          <input type="password" id="register-password-confirm" name="password-confirm" placeholder="once more" minlength="8" autocomplete="new-password" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Create diary</button>
+        </div>
+      </form>
+
+      <p class="switch">
+        Already have one? <a href="./login.html">Log in</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
